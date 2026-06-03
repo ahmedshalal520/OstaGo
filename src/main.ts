@@ -9,7 +9,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   const config = app.get(ConfigService);
-  const port = config.get<number>('port');
+  const port = config.get<number>('port') ?? 3000;
 
   // Global prefix
   app.setGlobalPrefix('api/v1');

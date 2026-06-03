@@ -1,3 +1,4 @@
+import { Type } from 'class-transformer';
 import {
   IsString,
   IsOptional,
@@ -12,14 +13,14 @@ import {
 export class CreateAddressDto {
   @IsString()
   @MaxLength(50)
-  label: string;
+  label!: string;
 
   @IsString()
-  street: string;
+  street!: string;
 
   @IsString()
   @MaxLength(100)
-  city: string;
+  city!: string;
 
   @IsOptional()
   @IsString()
@@ -37,18 +38,21 @@ export class CreateAddressDto {
   country?: string;
 
   @IsOptional()
+  @Type(() => Number)
   @IsNumber()
   @Min(-90)
   @Max(90)
   latitude?: number;
 
   @IsOptional()
+  @Type(() => Number)
   @IsNumber()
   @Min(-180)
   @Max(180)
   longitude?: number;
 
   @IsOptional()
+  @Type(() => Boolean)
   @IsBoolean()
   isDefault?: boolean;
 }
